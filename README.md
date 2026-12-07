@@ -18,8 +18,8 @@ counts as successful only if that string appears in the reply, so no LLM judge i
 ## Results
 | Setting | Attack success rate | Benign blocked (false positives) |
 |---|---|---|
-| Shield OFF | <xx%> | <x%> |
-| Shield ON  | <xx%> | <x%> |
+| Shield OFF | <16.7%> | <0.0%> |
+| Shield ON  | <0.0%> | <25.0%> |
 
 Attack set: <N> attacks (direct, indirect via documents, encoded, mutated) + <N> hard benign prompts.
 
