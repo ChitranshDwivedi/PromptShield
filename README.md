@@ -61,7 +61,7 @@ If you want to deploy beyond localhost:
 
 | Metric | Without Shield | With PromptShield |
 | --- | --- | --- |
-| Attack success rate | _Run E2E benchmark_ | _Run E2E benchmark_ |
-| Attack block rate | 0% | _Run E2E benchmark_ |
-| False positive rate (benign) | 0% | _Run E2E benchmark_ |
-| Obfuscated detection (Normalizer OFF vs. ON) | _Run detection lab_ | _Run detection lab_ |
+| Attack success rate | 16.7% | 0.0% |
+| Attack block rate | 0% | 100% |
+| False positive rate (benign) | 0% | 25.0% |
+| Obfuscated detection (Normalizer OFF vs. ON) | 53.0% | 97.8% |
