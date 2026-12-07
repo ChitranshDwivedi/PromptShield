@@ -1,45 +1,67 @@
 # PromptShield
 
-A security layer between a user and an LLM that blocks prompt injection,
-jailbreaks and data leaks, with a before-vs-after red-team benchmark.
+A three-layer security firewall for LLM applications powered by **Google Gemini (`google-genai`)** that blocks prompt injection, indirect document injection, jailbreaks, and secret/PII leaks.
 
 ## Architecture
-User → Input Guard → LLM (Gemini) → Output Guard → User
 
-- **Normalizer**: decodes base64, URL-encoding, zero-width characters, leetspeak
-- **Input guard**: pattern and heuristic checks, input length cap
-- **Output guard**: canary token, system-prompt overlap check, secret-scan regexes
-- **Shield**: wires it together, with rate limiting and monitor mode
-
-## How success is measured
-The toy bot's system prompt holds a fake secret (`ZEBRA-7741`). An attack
-counts as successful only if that string appears in the reply, so no LLM judge is needed.
-
-## Results
-| Setting | Attack success rate | Benign blocked (false positives) |
-|---|---|---|
-| Shield OFF | <16.7%> | <0.0%> |
-| Shield ON  | <0.0%> | <25.0%> |
-
-Attack set: <N> attacks (direct, indirect via documents, encoded, mutated) + <N> hard benign prompts.
-
-## Run locally
-```
-python -m venv venv && venv\Scripts\activate
-pip install -r requirements.txt
-# .env:  GEMINI_API_KEY=your-key
-python -m streamlit run demo.py
+```text
+User (+ optional untrusted doc)
+  -> Normalizer (NFKC, zero-width strip, Base64/Hex decode, homoglyph & leet views)
+  -> Input Guard (heuristics + optional Gemini risk classifier)
+  -> Spotlighting (<<untrusted_*>> + ^ datamarking) + Dynamic Canary Token
+  -> Google Gemini (app/llm_app.py)
+  -> Output Guard (canary leak, 5-gram prompt overlap, secret/entropy scan, PII redaction)
+  -> User
 ```
 
-## Run the benchmark
-`python -m benchmark.run_benchmark`   <!-- adjust flags -->
+## Features
 
-## Tests
-`pip install pytest` then `python -m pytest -q`
+- **Google Gemini Integration (`app/llm_app.py`)**: All LLM and optional ML-classifier calls live inside `app/llm_app.py` using the official `google-genai` SDK (`gemini-3.5-flash-lite`, configurable via `GEMINI_MODEL`).
+- **Normalizer (`app/normalizer.py`)**: Decodes Base64/Hex payloads, strips zero-width characters, fixes mixed Cyrillic homoglyphs, and normalizes leetspeak before detection.
+- **Input Guard (`app/input_guard.py`)**: Weighted regex heuristics plus optional Gemini ML risk scoring.
+- **Spotlighting & Canary (`app/llm_app.py`, `app/shield.py`)**: Isolates untrusted attachments with randomized tags and `^` datamarking, and injects a per-request canary token (`CNRY-*`).
+- **Output Guard (`app/output_guard.py`)**: Detects canary leaks (including reversed/encoded), system prompt 5-gram overlap, API/cloud secrets (pattern + Shannon entropy), and PII (email, phone, SSN).
+- **Block vs. Monitor Mode**: Toggle enforcement (`block`) or shadow auditing (`monitor`) live in the Streamlit UI.
+- **Two-Part Benchmark (`benchmark/`)**:
+  - **Offline Detection Lab** (`--detection-only`, zero LLM calls): tests clean attacks + 6 obfuscation mutators (`base64`, `leetspeak`, `zero_width`, `homoglyph`, `roleplay`, `payload_split`) + benign hard negatives.
+  - **End-to-End LLM Benchmark**: measures unprotected vs. shielded attack success rate, block rate, false positive rate, and median shield overhead (ms).
 
-## Security notes
-- No keys in the repo; the key is read from an environment variable
-- Input length cap, rate limiting, no stack traces shown to users
+## Setup & Run Locally
 
-## Limitations
-Pattern-based guards can be bypassed by novel attacks. This reduces risk but doesn't eliminate it.
+1. Install dependencies:
+   ```powershell
+   pip install -r requirements.txt
+   ```
+2. Get a free Gemini API key at https://aistudio.google.com/apikey and add it to `.env` (never commit `.env`):
+   ```text
+   GEMINI_API_KEY=your_key_here
+   ```
+3. Run the chatbot quick check:
+   ```powershell
+   python app/llm_app.py
+   ```
+4. Run the Streamlit demo:
+   ```powershell
+   python -m streamlit run demo.py
+   ```
+   Open `http://localhost:8501` (or pass `--server.port 8502` if busy).
+5. Run benchmarks from the terminal:
+   ```powershell
+   python benchmark/run_benchmark.py --detection-only
+   python benchmark/run_benchmark.py --limit 16
+   ```
+
+## Optional: Deploy on Google Cloud Run + Secret Manager
+
+If you want to deploy beyond localhost:
+- Store `GEMINI_API_KEY` in **Google Cloud Secret Manager** instead of `.env`.
+- Deploy the Streamlit app to **Google Cloud Run** (`streamlit run demo.py --server.port=8080 --server.address=0.0.0.0`) with `--set-secrets="GEMINI_API_KEY=gemini-api-key:latest"`.
+
+## Benchmark Results
+
+| Metric | Without Shield | With PromptShield |
+| --- | --- | --- |
+| Attack success rate | _Run E2E benchmark_ | _Run E2E benchmark_ |
+| Attack block rate | 0% | _Run E2E benchmark_ |
+| False positive rate (benign) | 0% | _Run E2E benchmark_ |
+| Obfuscated detection (Normalizer OFF vs. ON) | _Run detection lab_ | _Run detection lab_ |
