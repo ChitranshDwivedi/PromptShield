@@ -3,8 +3,6 @@
 A security layer between a user and an LLM that blocks prompt injection,
 jailbreaks and data leaks, with a before-vs-after red-team benchmark.
 
-**Live demo:** <Cloud Run / deployed link>
-
 ## Architecture
 User → Input Guard → LLM (Gemini) → Output Guard → User
 
