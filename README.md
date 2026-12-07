@@ -2,6 +2,8 @@
 
 A three-layer security firewall for LLM applications powered by **Google Gemini (`google-genai`)** that blocks prompt injection, indirect document injection, jailbreaks, and secret/PII leaks.
 
+**Live demo:** [Try PromptShield here](https://promptshield-2naefhz2aflqbjbxtxbvapp.streamlit.app/)
+
 ## Architecture
 
 ```text
