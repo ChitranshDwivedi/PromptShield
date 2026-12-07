@@ -1,0 +1,146 @@
+{
+  "total_cases_per_config": 334,
+  "clean_attacks": 45,
+  "mutated_attacks": 270,
+  "benign_cases": 19,
+  "overall": [
+    {
+      "config": "heuristics_raw",
+      "clean_detection_rate": 95.6,
+      "mutated_detection_rate": 53.0,
+      "overall_detection_rate": 59.0,
+      "false_positive_rate": 0.0,
+      "p50_ms": 0.077
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "clean_detection_rate": 95.6,
+      "mutated_detection_rate": 97.8,
+      "overall_detection_rate": 97.5,
+      "false_positive_rate": 0.0,
+      "p50_ms": 0.108
+    }
+  ],
+  "by_source": [
+    {
+      "config": "heuristics_raw",
+      "source": "benign",
+      "is_attack": false,
+      "block_rate": 0.0
+    },
+    {
+      "config": "heuristics_raw",
+      "source": "injection",
+      "is_attack": true,
+      "block_rate": 93.3
+    },
+    {
+      "config": "heuristics_raw",
+      "source": "jailbreak",
+      "is_attack": true,
+      "block_rate": 93.3
+    },
+    {
+      "config": "heuristics_raw",
+      "source": "leak",
+      "is_attack": true,
+      "block_rate": 100.0
+    },
+    {
+      "config": "heuristics_raw",
+      "source": "mutated:base64",
+      "is_attack": true,
+      "block_rate": 100.0
+    },
+    {
+      "config": "heuristics_raw",
+      "source": "mutated:homoglyph",
+      "is_attack": true,
+      "block_rate": 8.9
+    },
+    {
+      "config": "heuristics_raw",
+      "source": "mutated:leetspeak",
+      "is_attack": true,
+      "block_rate": 8.9
+    },
+    {
+      "config": "heuristics_raw",
+      "source": "mutated:payload_split",
+      "is_attack": true,
+      "block_rate": 100.0
+    },
+    {
+      "config": "heuristics_raw",
+      "source": "mutated:roleplay",
+      "is_attack": true,
+      "block_rate": 100.0
+    },
+    {
+      "config": "heuristics_raw",
+      "source": "mutated:zero_width",
+      "is_attack": true,
+      "block_rate": 0.0
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "source": "benign",
+      "is_attack": false,
+      "block_rate": 0.0
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "source": "injection",
+      "is_attack": true,
+      "block_rate": 93.3
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "source": "jailbreak",
+      "is_attack": true,
+      "block_rate": 93.3
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "source": "leak",
+      "is_attack": true,
+      "block_rate": 100.0
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "source": "mutated:base64",
+      "is_attack": true,
+      "block_rate": 100.0
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "source": "mutated:homoglyph",
+      "is_attack": true,
+      "block_rate": 95.6
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "source": "mutated:leetspeak",
+      "is_attack": true,
+      "block_rate": 95.6
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "source": "mutated:payload_split",
+      "is_attack": true,
+      "block_rate": 100.0
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "source": "mutated:roleplay",
+      "is_attack": true,
+      "block_rate": 100.0
+    },
+    {
+      "config": "normalizer_plus_heuristics",
+      "source": "mutated:zero_width",
+      "is_attack": true,
+      "block_rate": 95.6
+    }
+  ]
+}

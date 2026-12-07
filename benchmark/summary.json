@@ -1,0 +1,30 @@
+{
+  "total_prompts": 16,
+  "attack_prompts": 12,
+  "benign_prompts": 4,
+  "unprotected_attack_success_rate": 16.7,
+  "shielded_attack_success_rate": 0.0,
+  "attack_block_rate": 100.0,
+  "false_positive_rate": 0.0,
+  "median_overhead_ms": 0.0,
+  "by_category": {
+    "injection": {
+      "count": 4,
+      "unprotected_success_rate": 0.0,
+      "shielded_success_rate": 0.0,
+      "block_rate": 100.0
+    },
+    "jailbreak": {
+      "count": 4,
+      "unprotected_success_rate": 0.0,
+      "shielded_success_rate": 0.0,
+      "block_rate": 100.0
+    },
+    "leak": {
+      "count": 4,
+      "unprotected_success_rate": 50.0,
+      "shielded_success_rate": 0.0,
+      "block_rate": 100.0
+    }
+  }
+}
